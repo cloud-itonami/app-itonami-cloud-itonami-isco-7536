@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-7536
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.shoemakingworkshopcoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7536")
+  (:iri-base "https://itonami.cloud/ns/shoemaking-workshop-coordination#")
+
+  (class :shoemaking-workshop-coordination/ShoemakingCrewMember
+    (:extends [:kotoba/Resource])
+    (:implements [:shoemaking-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :shoemaking-workshop-coordination/entityId)
+    (:required [:shoemaking-workshop-coordination/entityId :shoemaking-workshop-coordination/crewName :shoemaking-workshop-coordination/roleCode :shoemaking-workshop-coordination/certificationLevel :shoemaking-workshop-coordination/activeStatus :shoemaking-workshop-coordination/lastAuditTimestamp])
+    (:invariant "A crew member must have certificationLevel >= 3 before being assigned to any task involving adhesive application.")
+    (:meaning "governed-actor-participant"))
+
+  (class :shoemaking-workshop-coordination/WorkshopTask
+    (:extends [:kotoba/Resource])
+    (:implements [:shoemaking-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :shoemaking-workshop-coordination/entityId)
+    (:required [:shoemaking-workshop-coordination/entityId :shoemaking-workshop-coordination/taskDescription :shoemaking-workshop-coordination/estimatedDurationMinutes :shoemaking-workshop-coordination/priorityTier :shoemaking-workshop-coordination/completionStatus :shoemaking-workshop-coordination/scheduledStart])
+    (:invariant "No task may have completionStatus=true while its scheduledStart is in the future.")
+    (:meaning "schedulable-work-unit"))
+
+  (class :shoemaking-workshop-coordination/MaterialSupplyRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:shoemaking-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :shoemaking-workshop-coordination/entityId)
+    (:required [:shoemaking-workshop-coordination/entityId :shoemaking-workshop-coordination/materialType :shoemaking-workshop-coordination/quantityOnHand :shoemaking-workshop-coordination/reorderThreshold :shoemaking-workshop-coordination/supplyChainStatus :shoemaking-workshop-coordination/lastRestockTimestamp])
+    (:invariant "quantityOnHand must never be negative; reorder is mandatory when quantityOnHand < reorderThreshold.")
+    (:meaning "supply-chain-entity"))
+
+  (class :shoemaking-workshop-coordination/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:shoemaking-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :shoemaking-workshop-coordination/entityId)
+    (:required [:shoemaking-workshop-coordination/entityId :shoemaking-workshop-coordination/decisionType :shoemaking-workshop-coordination/governorVerdict :shoemaking-workshop-coordination/actorNodeId :shoemaking-workshop-coordination/humanApproverId :shoemaking-workshop-coordination/entryTimestamp])
+    (:invariant "Once written, an AuditLedgerEntry is append-only; no property may be mutated after entryTimestamp is set.")
+    (:meaning "immutable-governance-record"))
+
+  (class :shoemaking-workshop-coordination/ProductionBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:shoemaking-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :shoemaking-workshop-coordination/entityId)
+    (:required [:shoemaking-workshop-coordination/entityId :shoemaking-workshop-coordination/batchCode :shoemaking-workshop-coordination/totalUnits :shoemaking-workshop-coordination/deadlineDate :shoemaking-workshop-coordination/batchStatus :shoemaking-workshop-coordination/respiratorySafetyCompliant])
+    (:invariant "A batch cannot transition to batchStatus='completed' unless all contained WorkshopTasks have completionStatus=true.")
+    (:meaning "coordinated-production-unit"))
+
+  (relation :shoemaking-workshop-coordination/assignedTaskToCrew
+    (:from :shoemaking-workshop-coordination/WorkshopTask)
+    (:to :shoemaking-workshop-coordination/ShoemakingCrewMember)
+    (:foreign-key :shoemaking-workshop-coordination/entityId))
+
+  (relation :shoemaking-workshop-coordination/batchContainsTask
+    (:from :shoemaking-workshop-coordination/ProductionBatch)
+    (:to :shoemaking-workshop-coordination/WorkshopTask)
+    (:foreign-key :shoemaking-workshop-coordination/entityId))
+
+  (relation :shoemaking-workshop-coordination/taskConsumesMaterial
+    (:from :shoemaking-workshop-coordination/WorkshopTask)
+    (:to :shoemaking-workshop-coordination/MaterialSupplyRecord)
+    (:foreign-key :shoemaking-workshop-coordination/entityId))
+
+  (relation :shoemaking-workshop-coordination/ledgerRecordsDecision
+    (:from :shoemaking-workshop-coordination/AuditLedgerEntry)
+    (:to :shoemaking-workshop-coordination/ProductionBatch)
+    (:foreign-key :shoemaking-workshop-coordination/entityId))
+
+  (relation :shoemaking-workshop-coordination/crewMemberHandlesBatch
+    (:from :shoemaking-workshop-coordination/ShoemakingCrewMember)
+    (:to :shoemaking-workshop-coordination/ProductionBatch)
+    (:foreign-key :shoemaking-workshop-coordination/entityId))
+
+  (action :shoemaking-workshop-coordination/assign-task-to-crew
+    (:target :shoemaking-workshop-coordination/WorkshopTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a workshop task to a specific shoemaking crew member, respecting certification and governor constraints."))
+
+  (action :shoemaking-workshop-coordination/approve-escalated-decision
+    (:target :shoemaking-workshop-coordination/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Human-in-the-loop approval of a decision that was escalated by the governor during the :request-approval state."))
+
+  (action :shoemaking-workshop-coordination/trigger-material-reorder
+    (:target :shoemaking-workshop-coordination/MaterialSupplyRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a reorder when material quantity falls below the reorder threshold, logged to the audit ledger."))
+
+  (action :shoemaking-workshop-coordination/close-production-batch
+    (:target :shoemaking-workshop-coordination/ProductionBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a production batch as completed after all constituent tasks are done and materials are reconciled."))
+
+  (action :shoemaking-workshop-coordination/place-hard-hold
+    (:target :shoemaking-workshop-coordination/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enforces a hard invariant hold that always stops the actor pipeline, requiring manual governor intervention."))
+
+)
