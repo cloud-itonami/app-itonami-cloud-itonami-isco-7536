@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WorkshopTask } from './WorkshopTask.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
-import type { ShoemakingCrewMember } from './ShoemakingCrewMember.js';
+import type { Isco7536ConceptNode } from './Isco7536ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,40 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProductionBatch {
+export namespace Isco7536CrosswalkEdge {
   export type PropertyKeys =
-    | 'batchCode'
-    | 'batchStatus'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'deadlineDate'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'respiratorySafetyCompliant'
-    | 'totalUnits'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly batchTasks: WorkshopTask.ObjectSet;
-    readonly handlingCrewMembers: $SingleLinkAccessor<ShoemakingCrewMember>;
-    readonly recordedBatch: $SingleLinkAccessor<AuditLedgerEntry>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco7536ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchStatus'
+     *   display name: 'ConceptNodeId'
      */
-    readonly batchStatus: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,21 +58,15 @@ export namespace ProductionBatch {
     /**
      *   property status: active
      *
-     *   display name: 'DeadlineDate'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly deadlineDate: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -90,15 +82,33 @@ export namespace ProductionBatch {
     /**
      *   property status: active
      *
-     *   display name: 'RespiratorySafetyCompliant'
+     *   display name: 'MappingRelation'
      */
-    readonly respiratorySafetyCompliant: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalUnits'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly totalUnits: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,35 +124,35 @@ export namespace ProductionBatch {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProductionBatch, ProductionBatch.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7536CrosswalkEdge, Isco7536CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionBatch.Props = keyof ProductionBatch.Props,
-  > = $Osdk.Instance<ProductionBatch, OPTIONS, K>;
+    K extends keyof Isco7536CrosswalkEdge.Props = keyof Isco7536CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco7536CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionBatch.Props = keyof ProductionBatch.Props,
+    K extends keyof Isco7536CrosswalkEdge.Props = keyof Isco7536CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProductionBatch extends $ObjectTypeDefinition {
+export interface Isco7536CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProductionBatch';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco7536CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProductionBatch.ObjectSet;
-    props: ProductionBatch.Props;
-    linksType: ProductionBatch.Links;
-    strictProps: ProductionBatch.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ProductionBatch';
-    description: 'A batch of shoemaking orders grouped for coordinated scheduling and material allocation.';
-    displayName: 'Production Batch';
+    objectSet: Isco7536CrosswalkEdge.ObjectSet;
+    props: Isco7536CrosswalkEdge.Props;
+    linksType: Isco7536CrosswalkEdge.Links;
+    strictProps: Isco7536CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco7536CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-7536 concepts to external registries.';
+    displayName: 'ISCO-7536 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,32 +160,30 @@ export interface ProductionBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      batchTasks: $ObjectMetadata.Link<WorkshopTask, true>;
-      handlingCrewMembers: $ObjectMetadata.Link<ShoemakingCrewMember, false>;
-      recordedBatch: $ObjectMetadata.Link<AuditLedgerEntry, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco7536ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchCode'
+       *   display name: 'CanonicalTargetId'
        */
-      batchCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchStatus'
+       *   display name: 'ConceptNodeId'
        */
-      batchStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,21 +193,15 @@ export interface ProductionBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeadlineDate'
+       *   display name: 'CrosswalkEdgeId'
        */
-      deadlineDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,15 +217,33 @@ export interface ProductionBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RespiratorySafetyCompliant'
+       *   display name: 'MappingRelation'
        */
-      respiratorySafetyCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalUnits'
+       *   display name: 'OntologyVerificationState'
        */
-      totalUnits: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,21 +257,21 @@ export interface ProductionBatch extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ProductionBatch';
+    rid: 'ri.Isco7536CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProductionBatch = {
+export const Isco7536CrosswalkEdge = {
   type: 'object',
-  apiName: 'ProductionBatch',
+  apiName: 'Isco7536CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProductionBatch',
+    rid: 'ri.Isco7536CrosswalkEdge',
   },
-} satisfies ProductionBatch & { internalDoNotUseMetadata: { rid: string } } as ProductionBatch;
+} satisfies Isco7536CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco7536CrosswalkEdge;
